@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #EEF2F6; -webkit-font-smoothing: antialiased; }
+  a { color: #147060; text-decoration: none; }
+  a:hover { color: #1E8A73; }
+  pre { margin: 0; }
+</style>
+</helmet>
+
+<div style="font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #0F172A; max-width: 1080px; margin: 0 auto; padding: 0 24px 96px;">
+
+  <!-- ===== HERO ===== -->
+  <header style="padding: 72px 0 40px; border-bottom: 1px solid #E2E8F0;">
+    <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #147060; margin-bottom: 20px;">Design System · v1.0</div>
+    <h1 style="font-size: 48px; line-height: 1.08; font-weight: 600; letter-spacing: -0.025em; margin: 0 0 20px; max-width: 760px;">Climate Finance Analytics</h1>
+    <p style="font-size: 18px; line-height: 1.6; color: #475569; margin: 0; max-width: 640px;">A visual foundation for a climate-capital data tool — built to read as credible, analytical, and modern. Colors, type, and elevation tuned for dense dashboards and long analytical sessions.</p>
+  </header>
+
+  <!-- ===== RATIONALE ===== -->
+  <section style="padding: 48px 0; border-bottom: 1px solid #E2E8F0; display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+    <div>
+      <h3 style="font-size: 13px; font-family: 'IBM Plex Mono', monospace; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #64748B; margin: 0 0 12px;">Palette rationale</h3>
+      <p style="font-size: 15px; line-height: 1.65; color: #334155; margin: 0;">A deep <strong style="color:#0F5A4D;">spruce-teal</strong> anchors the brand — it signals climate without the saturated, consumer "eco-green" cliché, and its muted depth reads as institutional and trustworthy. A <strong>cool slate</strong> neutral ramp keeps the interface calm and lets data carry the color. The categorical chart set alternates warm and cool hues so adjacent series stay separable, and every fill clears WCAG contrast against white surfaces.</p>
+    </div>
+    <div>
+      <h3 style="font-size: 13px; font-family: 'IBM Plex Mono', monospace; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #64748B; margin: 0 0 12px;">Type rationale</h3>
+      <p style="font-size: 15px; line-height: 1.65; color: #334155; margin: 0;"><strong>IBM Plex Sans</strong> pairs with <strong>IBM Plex Mono</strong> — a matched superfamily engineered for data. Plex Sans is neutral and highly legible at small sizes for tables and labels; Plex Mono handles figures, deltas, tickers, and axis values with true tabular alignment. The mono also does the eyebrow / metadata labels, giving the UI an engineered, instrument-panel character.</p>
+    </div>
+  </section>
+
+  <!-- ===== BRAND SCALE ===== -->
+  <section style="padding: 48px 0; border-bottom: 1px solid #E2E8F0;">
+    <h2 style="font-size: 24px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 4px;">Brand — Spruce Teal</h2>
+    <p style="font-size: 14px; color: #64748B; margin: 0 0 28px;">Primary <span style="font-family: 'IBM Plex Mono', monospace;">brand-600 · #147060</span>. Use 600 for actions, 700–900 for text on tint, 50–200 for surfaces.</p>
+    <div style="display: grid; grid-template-columns: repeat(11, 1fr); gap: 8px;">
+      <sc-for list="{{ brandScale }}" as="c" hint-placeholder-count="11">
+        <div>
+          <div style="height: 72px; border-radius: 8px; border: 1px solid rgba(15,23,42,0.06); background: {{ c.h }};"></div>
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: #334155; margin-top: 8px;">{{ c.s }}</div>
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #94A3B8;">{{ c.h }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ===== NEUTRAL SCALE ===== -->
+  <section style="padding: 48px 0; border-bottom: 1px solid #E2E8F0;">
+    <h2 style="font-size: 24px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 4px;">Neutral — Cool Slate</h2>
+    <p style="font-size: 14px; color: #64748B; margin: 0 0 28px;">Text, borders, and surfaces. Body text <span style="font-family: 'IBM Plex Mono', monospace;">slate-900</span>, secondary <span style="font-family: 'IBM Plex Mono', monospace;">slate-500</span>, borders <span style="font-family: 'IBM Plex Mono', monospace;">slate-200</span>.</p>
+    <div style="display: grid; grid-template-columns: repeat(11, 1fr); gap: 8px;">
+      <sc-for list="{{ neutralScale }}" as="c" hint-placeholder-count="11">
+        <div>
+          <div style="height: 72px; border-radius: 8px; border: 1px solid rgba(15,23,42,0.06); background: {{ c.h }};"></div>
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: #334155; margin-top: 8px;">{{ c.s }}</div>
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #94A3B8;">{{ c.h }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ===== CHART PALETTE ===== -->
+  <section style="padding: 48px 0; border-bottom: 1px solid #E2E8F0;">
+    <h2 style="font-size: 24px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 4px;">Data Visualization — Categorical</h2>
+    <p style="font-size: 14px; color: #64748B; margin: 0 0 28px;">Six distinct series colors, ordered for adjacent contrast. Assign in sequence for sectors / breakdowns.</p>
+    <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-bottom: 32px;">
+      <sc-for list="{{ chartColors }}" as="c" hint-placeholder-count="6">
+        <div>
+          <div style="height: 96px; border-radius: 10px; background: {{ c.h }};"></div>
+          <div style="font-size: 13px; font-weight: 600; color: #1E293B; margin-top: 10px;">{{ c.name }}</div>
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #94A3B8;">{{ c.token }} · {{ c.h }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <!-- demo bars -->
+    <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px; box-shadow: 0 1px 3px rgba(15,23,42,0.06);">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #64748B; margin-bottom: 20px;">Series preview</div>
+      <div style="display: flex; align-items: flex-end; gap: 18px; height: 160px;">
+        <sc-for list="{{ chartColors }}" as="c" hint-placeholder-count="6">
+          <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end;">
+            <div style="width: 100%; border-radius: 6px 6px 0 0; background: {{ c.h }}; height: {{ c.bar }};"></div>
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #94A3B8;">{{ c.token }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SEMANTIC ===== -->
+  <section style="padding: 48px 0; border-bottom: 1px solid #E2E8F0;">
+    <h2 style="font-size: 24px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 28px;">Semantic — Status & Deltas</h2>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+      <sc-for list="{{ semanticColors }}" as="c" hint-placeholder-count="4">
+        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; overflow: hidden;">
+          <div style="height: 64px; background: {{ c.h }};"></div>
+          <div style="padding: 14px 16px;">
+            <div style="font-size: 14px; font-weight: 600; color: #1E293B;">{{ c.name }}</div>
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #94A3B8; margin: 2px 0 8px;">{{ c.token }} · {{ c.h }}</div>
+            <div style="font-size: 12px; color: #64748B; line-height: 1.5;">{{ c.use }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ===== TYPOGRAPHY ===== -->
+  <section style="padding: 48px 0; border-bottom: 1px solid #E2E8F0;">
+    <h2 style="font-size: 24px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 28px;">Type Scale</h2>
+    <div style="display: flex; flex-direction: column;">
+      <sc-for list="{{ typeScale }}" as="t" hint-placeholder-count="8">
+        <div style="display: grid; grid-template-columns: 150px 1fr; gap: 32px; align-items: baseline; padding: 18px 0; border-top: 1px solid #F1F5F9;">
+          <div>
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: #334155;">{{ t.name }}</div>
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #94A3B8; margin-top: 3px; line-height: 1.5;">{{ t.spec }}</div>
+          </div>
+          <div style="font-family: {{ t.fam }}; font-size: {{ t.size }}; font-weight: {{ t.weight }}; line-height: {{ t.lh }}; letter-spacing: {{ t.ls }}; color: #0F172A;">{{ t.sample }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ===== SPACING ===== -->
+  <section style="padding: 48px 0; border-bottom: 1px solid #E2E8F0;">
+    <h2 style="font-size: 24px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 4px;">Spacing</h2>
+    <p style="font-size: 14px; color: #64748B; margin: 0 0 28px;">4px base grid. Use for padding, gap, and layout rhythm.</p>
+    <div style="display: flex; flex-direction: column; gap: 4px;">
+      <sc-for list="{{ spacingScale }}" as="s" hint-placeholder-count="10">
+        <div style="display: grid; grid-template-columns: 80px 80px 1fr; gap: 20px; align-items: center; padding: 6px 0;">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: #334155;">{{ s.token }}</div>
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #94A3B8;">{{ s.px }}</div>
+          <div style="height: 20px; background: #A6D9CC; border-radius: 3px; width: {{ s.px }};"></div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ===== RADIUS + ELEVATION ===== -->
+  <section style="padding: 48px 0; border-bottom: 1px solid #E2E8F0; display: grid; grid-template-columns: 1fr 1fr; gap: 56px;">
+    <div>
+      <h2 style="font-size: 24px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 28px;">Border Radius</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+        <sc-for list="{{ radiusScale }}" as="r" hint-placeholder-count="6">
+          <div style="text-align: center;">
+            <div style="width: 88px; height: 72px; background: #FFFFFF; border: 1px solid #CBD5E1; border-bottom: none; border-radius: {{ r.px }} {{ r.px }} 0 0;"></div>
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: #334155; margin-top: 8px;">{{ r.token }}</div>
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #94A3B8;">{{ r.px }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div>
+      <h2 style="font-size: 24px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 28px;">Elevation</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 24px;">
+        <sc-for list="{{ shadowScale }}" as="e" hint-placeholder-count="5">
+          <div style="text-align: center;">
+            <div style="width: 96px; height: 72px; background: #FFFFFF; border-radius: 10px; box-shadow: {{ e.css }};"></div>
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: #334155; margin-top: 14px;">{{ e.token }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CODE: TAILWIND ===== -->
+  <section style="padding: 48px 0 0;">
+    <h2 style="font-size: 24px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 20px;">tailwind.config.js</h2>
+    <div style="background: #0F172A; border-radius: 12px; padding: 24px 28px; overflow-x: auto;">
+      <pre style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; line-height: 1.7; color: #CBD5E1; white-space: pre;">/** @type {import('tailwindcss').Config} */
+export default {
+  theme: {
+    extend: {
+      colors: {
+        brand: {
+          50: '#EDF7F4',  100: '#D3ECE5', 200: '#A6D9CC',
+          300: '#6FC0AE', 400: '#3BA48D', 500: '#1E8A73',
+          600: '#147060', 700: '#0F5A4D', 800: '#0D4740',
+          900: '#0B3A34', 950: '#062420',
+          DEFAULT: '#147060',
+        },
+        slate: {
+          50: '#F8FAFC',  100: '#F1F5F9', 200: '#E2E8F0',
+          300: '#CBD5E1', 400: '#94A3B8', 500: '#64748B',
+          600: '#475569', 700: '#334155', 800: '#1E293B',
+          900: '#0F172A', 950: '#020617',
+        },
+        chart: {
+          1: '#0F766E', 2: '#F59E0B', 3: '#2563EB',
+          4: '#E11D48', 5: '#7C3AED', 6: '#65A30D',
+        },
+        success: '#16A34A',
+        warning: '#D97706',
+        error:   '#DC2626',
+        info:    '#2563EB',
+      },
+      fontFamily: {
+        sans: ['IBM Plex Sans', 'system-ui', 'sans-serif'],
+        mono: ['IBM Plex Mono', 'ui-monospace', 'monospace'],
+      },
+      fontSize: {
+        display: ['3rem',     { lineHeight: '1.08', letterSpacing: '-0.025em', fontWeight: '600' }],
+        h1:      ['2.25rem',  { lineHeight: '1.15', letterSpacing: '-0.02em',  fontWeight: '600' }],
+        h2:      ['1.875rem', { lineHeight: '1.2',  letterSpacing: '-0.015em', fontWeight: '600' }],
+        h3:      ['1.5rem',   { lineHeight: '1.3',  letterSpacing: '-0.01em',  fontWeight: '600' }],
+        h4:      ['1.25rem',  { lineHeight: '1.4',  fontWeight: '600' }],
+        'body-lg':['1.125rem',{ lineHeight: '1.6' }],
+        body:    ['1rem',     { lineHeight: '1.6' }],
+        'body-sm':['0.875rem',{ lineHeight: '1.55' }],
+        caption: ['0.75rem',  { lineHeight: '1.4', letterSpacing: '0.02em' }],
+      },
+      spacing: {
+        px: '1px', 0.5: '2px', 1: '4px', 2: '8px', 3: '12px',
+        4: '16px', 5: '20px', 6: '24px', 8: '32px', 10: '40px',
+        12: '48px', 16: '64px', 20: '80px', 24: '96px',
+      },
+      borderRadius: {
+        sm: '4px', md: '6px', lg: '8px', xl: '12px', '2xl': '16px', full: '9999px',
+      },
+      boxShadow: {
+        xs: '0 1px 2px rgba(15,23,42,0.06)',
+        sm: '0 1px 3px rgba(15,23,42,0.08), 0 1px 2px rgba(15,23,42,0.04)',
+        md: '0 4px 8px -2px rgba(15,23,42,0.10), 0 2px 4px -2px rgba(15,23,42,0.06)',
+        lg: '0 12px 20px -4px rgba(15,23,42,0.10), 0 4px 8px -4px rgba(15,23,42,0.06)',
+        xl: '0 24px 32px -8px rgba(15,23,42,0.14)',
+      },
+    },
+  },
+}</pre>
+    </div>
+  </section>
+
+  <!-- ===== CODE: CSS VARS ===== -->
+  <section style="padding: 40px 0 0;">
+    <h2 style="font-size: 24px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 20px;">CSS Variables</h2>
+    <div style="background: #0F172A; border-radius: 12px; padding: 24px 28px; overflow-x: auto;">
+      <pre style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; line-height: 1.7; color: #CBD5E1; white-space: pre;">:root {
+  /* Brand — spruce teal */
+  --brand-50: #EDF7F4;  --brand-100: #D3ECE5; --brand-200: #A6D9CC;
+  --brand-300: #6FC0AE; --brand-400: #3BA48D; --brand-500: #1E8A73;
+  --brand-600: #147060; --brand-700: #0F5A4D; --brand-800: #0D4740;
+  --brand-900: #0B3A34; --brand-950: #062420;
+  --brand: var(--brand-600);
+
+  /* Neutral — cool slate */
+  --slate-50: #F8FAFC;  --slate-100: #F1F5F9; --slate-200: #E2E8F0;
+  --slate-300: #CBD5E1; --slate-400: #94A3B8; --slate-500: #64748B;
+  --slate-600: #475569; --slate-700: #334155; --slate-800: #1E293B;
+  --slate-900: #0F172A; --slate-950: #020617;
+
+  /* Chart — categorical */
+  --chart-1: #0F766E; --chart-2: #F59E0B; --chart-3: #2563EB;
+  --chart-4: #E11D48; --chart-5: #7C3AED; --chart-6: #65A30D;
+
+  /* Semantic */
+  --success: #16A34A; --warning: #D97706; --error: #DC2626; --info: #2563EB;
+
+  /* Surfaces & text */
+  --bg:            var(--slate-50);
+  --surface:       #FFFFFF;
+  --border:        var(--slate-200);
+  --text-primary:  var(--slate-900);
+  --text-secondary:var(--slate-500);
+
+  /* Typography */
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --text-display: 3rem;    --text-h1: 2.25rem;  --text-h2: 1.875rem;
+  --text-h3: 1.5rem;       --text-h4: 1.25rem;  --text-body-lg: 1.125rem;
+  --text-body: 1rem;       --text-body-sm: 0.875rem; --text-caption: 0.75rem;
+  --leading-tight: 1.15;   --leading-snug: 1.3;  --leading-normal: 1.6;
+
+  /* Spacing (4px base) */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+  --space-12: 48px; --space-16: 64px; --space-20: 80px; --space-24: 96px;
+
+  /* Radius */
+  --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px;
+  --radius-xl: 12px; --radius-2xl: 16px; --radius-full: 9999px;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(15,23,42,0.06);
+  --shadow-sm: 0 1px 3px rgba(15,23,42,0.08), 0 1px 2px rgba(15,23,42,0.04);
+  --shadow-md: 0 4px 8px -2px rgba(15,23,42,0.10), 0 2px 4px -2px rgba(15,23,42,0.06);
+  --shadow-lg: 0 12px 20px -4px rgba(15,23,42,0.10), 0 4px 8px -4px rgba(15,23,42,0.06);
+  --shadow-xl: 0 24px 32px -8px rgba(15,23,42,0.14);
+}</pre>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      brandScale: [
+        {s:'50',h:'#EDF7F4'},{s:'100',h:'#D3ECE5'},{s:'200',h:'#A6D9CC'},
+        {s:'300',h:'#6FC0AE'},{s:'400',h:'#3BA48D'},{s:'500',h:'#1E8A73'},
+        {s:'600',h:'#147060'},{s:'700',h:'#0F5A4D'},{s:'800',h:'#0D4740'},
+        {s:'900',h:'#0B3A34'},{s:'950',h:'#062420'},
+      ],
+      neutralScale: [
+        {s:'50',h:'#F8FAFC'},{s:'100',h:'#F1F5F9'},{s:'200',h:'#E2E8F0'},
+        {s:'300',h:'#CBD5E1'},{s:'400',h:'#94A3B8'},{s:'500',h:'#64748B'},
+        {s:'600',h:'#475569'},{s:'700',h:'#334155'},{s:'800',h:'#1E293B'},
+        {s:'900',h:'#0F172A'},{s:'950',h:'#020617'},
+      ],
+      chartColors: [
+        {name:'Teal',   token:'chart-1', h:'#0F766E', bar:'88%'},
+        {name:'Amber',  token:'chart-2', h:'#F59E0B', bar:'64%'},
+        {name:'Blue',   token:'chart-3', h:'#2563EB', bar:'100%'},
+        {name:'Rose',   token:'chart-4', h:'#E11D48', bar:'46%'},
+        {name:'Violet', token:'chart-5', h:'#7C3AED', bar:'72%'},
+        {name:'Lime',   token:'chart-6', h:'#65A30D', bar:'54%'},
+      ],
+      semanticColors: [
+        {name:'Success', token:'success', h:'#16A34A', use:'Positive delta, on-track, gains'},
+        {name:'Warning', token:'warning', h:'#D97706', use:'At-risk, needs review, caution'},
+        {name:'Error',   token:'error',   h:'#DC2626', use:'Loss, failure, negative delta'},
+        {name:'Info',    token:'info',    h:'#2563EB', use:'Neutral notice, annotation'},
+      ],
+      typeScale: [
+        {name:'display', spec:'48 / 1.08 / 600', size:'48px', weight:600, lh:'1.08', ls:'-0.025em', fam:"'IBM Plex Sans', sans-serif", sample:'$4.2B committed'},
+        {name:'h1',      spec:'36 / 1.15 / 600', size:'36px', weight:600, lh:'1.15', ls:'-0.02em',  fam:"'IBM Plex Sans', sans-serif", sample:'Portfolio overview'},
+        {name:'h2',      spec:'30 / 1.2 / 600',  size:'30px', weight:600, lh:'1.2',  ls:'-0.015em', fam:"'IBM Plex Sans', sans-serif", sample:'Sector allocation'},
+        {name:'h3',      spec:'24 / 1.3 / 600',  size:'24px', weight:600, lh:'1.3',  ls:'-0.01em',  fam:"'IBM Plex Sans', sans-serif", sample:'Deal pipeline'},
+        {name:'h4',      spec:'20 / 1.4 / 600',  size:'20px', weight:600, lh:'1.4',  ls:'0',        fam:"'IBM Plex Sans', sans-serif", sample:'Recent activity'},
+        {name:'body-lg', spec:'18 / 1.6 / 400',  size:'18px', weight:400, lh:'1.6',  ls:'0',        fam:"'IBM Plex Sans', sans-serif", sample:'Capital deployed across renewable infrastructure this quarter.'},
+        {name:'body',    spec:'16 / 1.6 / 400',  size:'16px', weight:400, lh:'1.6',  ls:'0',        fam:"'IBM Plex Sans', sans-serif", sample:'Analysis of concessional and blended finance flows.'},
+        {name:'body-sm', spec:'14 / 1.55 / 400', size:'14px', weight:400, lh:'1.55', ls:'0',        fam:"'IBM Plex Sans', sans-serif", sample:'Table cells, secondary descriptions, form help text.'},
+        {name:'caption', spec:'12 / 1.4 / 500',  size:'12px', weight:500, lh:'1.4',  ls:'0.02em',   fam:"'IBM Plex Mono', monospace", sample:'UPDATED 2 MIN AGO · IRR 14.2%'},
+      ],
+      spacingScale: [
+        {token:'space-1', px:'4px'},{token:'space-2', px:'8px'},{token:'space-3', px:'12px'},
+        {token:'space-4', px:'16px'},{token:'space-5', px:'20px'},{token:'space-6', px:'24px'},
+        {token:'space-8', px:'32px'},{token:'space-10', px:'40px'},{token:'space-12', px:'48px'},
+        {token:'space-16', px:'64px'},{token:'space-20', px:'80px'},{token:'space-24', px:'96px'},
+      ],
+      radiusScale: [
+        {token:'sm', px:'4px'},{token:'md', px:'6px'},{token:'lg', px:'8px'},
+        {token:'xl', px:'12px'},{token:'2xl', px:'16px'},{token:'full', px:'9999px'},
+      ],
+      shadowScale: [
+        {token:'xs', css:'0 1px 2px rgba(15,23,42,0.06)'},
+        {token:'sm', css:'0 1px 3px rgba(15,23,42,0.08), 0 1px 2px rgba(15,23,42,0.04)'},
+        {token:'md', css:'0 4px 8px -2px rgba(15,23,42,0.10), 0 2px 4px -2px rgba(15,23,42,0.06)'},
+        {token:'lg', css:'0 12px 20px -4px rgba(15,23,42,0.10), 0 4px 8px -4px rgba(15,23,42,0.06)'},
+        {token:'xl', css:'0 24px 32px -8px rgba(15,23,42,0.14)'},
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

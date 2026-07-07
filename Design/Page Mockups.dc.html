@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand: { 50:'#EDF7F4',100:'#D3ECE5',200:'#A6D9CC',300:'#6FC0AE',400:'#3BA48D',500:'#1E8A73',600:'#147060',700:'#0F5A4D',800:'#0D4740',900:'#0B3A34',950:'#062420', DEFAULT:'#147060' },
+          slate: { 50:'#F8FAFC',100:'#F1F5F9',200:'#E2E8F0',300:'#CBD5E1',400:'#94A3B8',500:'#64748B',600:'#475569',700:'#334155',800:'#1E293B',900:'#0F172A',950:'#020617' },
+          chart: { 1:'#0F766E',2:'#F59E0B',3:'#2563EB',4:'#E11D48',5:'#7C3AED',6:'#65A30D' },
+          success:'#16A34A', warning:'#D97706', error:'#DC2626', info:'#2563EB',
+        },
+        fontFamily: {
+          sans: ['IBM Plex Sans','system-ui','sans-serif'],
+          mono: ['IBM Plex Mono','ui-monospace','monospace'],
+        },
+        borderRadius: { sm:'4px', md:'6px', lg:'8px', xl:'12px', '2xl':'16px' },
+        boxShadow: {
+          xs:'0 1px 2px rgba(15,23,42,0.06)',
+          sm:'0 1px 3px rgba(15,23,42,0.08), 0 1px 2px rgba(15,23,42,0.04)',
+          md:'0 4px 8px -2px rgba(15,23,42,0.10), 0 2px 4px -2px rgba(15,23,42,0.06)',
+          lg:'0 12px 20px -4px rgba(15,23,42,0.10), 0 4px 8px -4px rgba(15,23,42,0.06)',
+          xl:'0 24px 32px -8px rgba(15,23,42,0.14)',
+        },
+      },
+    },
+  };
+</script>
+<style>
+  body { margin: 0; }
+</style>
+</helmet>
+
+<div class="font-sans antialiased bg-slate-200">
+
+  <!-- ============================================================= -->
+  <!-- SCREEN 1 · DASHBOARD                                           -->
+  <!-- ============================================================= -->
+  <div class="max-w-[1200px] mx-auto px-6 pt-10">
+    <div class="mb-3 flex items-center gap-3">
+      <span class="font-mono text-xs font-semibold tracking-[0.1em] uppercase text-slate-500">Screen 1 — Dashboard</span>
+      <div class="h-px flex-1 bg-slate-300"></div>
+    </div>
+  </div>
+
+  <div class="max-w-[1200px] mx-auto mb-16 rounded-2xl overflow-hidden shadow-lg bg-slate-50">
+    <!-- APP SHELL HEADER -->
+    <header class="flex items-center justify-between px-8 h-16 bg-white border-b border-slate-200">
+      <div class="flex items-center gap-8">
+        <div class="flex items-center gap-2.5">
+          <div class="w-7 h-7 rounded-md bg-brand-600 flex items-center justify-center">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+          </div>
+          <span class="font-semibold text-slate-900 tracking-tight">Verdant</span>
+        </div>
+        <nav class="hidden md:flex items-center gap-1 text-sm">
+          <a class="px-3 py-1.5 rounded-md font-medium text-slate-900 bg-slate-100">Overview</a>
+          <a class="px-3 py-1.5 rounded-md font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100">Portfolio</a>
+          <a class="px-3 py-1.5 rounded-md font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100">Analysis</a>
+          <a class="px-3 py-1.5 rounded-md font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100">Reports</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-3">
+        <button class="w-9 h-9 rounded-lg text-slate-500 hover:bg-slate-100 flex items-center justify-center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
+        <div class="w-9 h-9 rounded-full bg-brand-100 text-brand-700 font-semibold text-sm flex items-center justify-center">AM</div>
+      </div>
+    </header>
+
+    <main class="px-8 py-8 space-y-8">
+      <!-- PAGE HEADER -->
+      <div class="flex items-end justify-between gap-4 flex-wrap">
+        <div>
+          <div class="font-mono text-xs font-medium tracking-[0.1em] uppercase text-brand-600 mb-2">Q3 2026 · Updated 2 min ago</div>
+          <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Portfolio Overview</h1>
+          <p class="mt-1 text-slate-500">Capital committed across climate infrastructure and technology.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="h-9 px-3.5 rounded-lg text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 hover:border-slate-400 shadow-xs">Export</button>
+          <button class="h-9 px-3.5 rounded-lg text-sm font-medium text-white bg-brand-600 hover:bg-brand-700 shadow-sm flex items-center gap-1.5"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New analysis</button>
+        </div>
+      </div>
+
+      <!-- STAT CARDS ROW -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5">
+          <div class="text-sm font-medium text-slate-500">Total committed</div>
+          <div class="mt-2 font-mono text-3xl font-semibold tracking-tight text-slate-900 tabular-nums">$4.28B</div>
+          <div class="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-success"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>12.4%<span class="text-slate-400 font-normal ml-1">vs Q2</span></div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5">
+          <div class="text-sm font-medium text-slate-500">Active deals</div>
+          <div class="mt-2 font-mono text-3xl font-semibold tracking-tight text-slate-900 tabular-nums">142</div>
+          <div class="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-success"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>8<span class="text-slate-400 font-normal ml-1">new</span></div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5">
+          <div class="text-sm font-medium text-slate-500">Avg. ticket</div>
+          <div class="mt-2 font-mono text-3xl font-semibold tracking-tight text-slate-900 tabular-nums">$30.1M</div>
+          <div class="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-error"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9l-6 6-6-6"/></svg>3.2%<span class="text-slate-400 font-normal ml-1">vs Q2</span></div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5">
+          <div class="text-sm font-medium text-slate-500">Portfolio IRR</div>
+          <div class="mt-2 font-mono text-3xl font-semibold tracking-tight text-slate-900 tabular-nums">14.2%</div>
+          <div class="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-slate-400"><span class="w-3 h-px bg-slate-300"></span>flat<span class="font-normal ml-1">vs Q2</span></div>
+        </div>
+      </div>
+
+      <!-- SECTOR BREAKDOWN -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-6">
+        <div class="flex items-start justify-between mb-6">
+          <div>
+            <h2 class="font-semibold text-slate-900 text-lg">Commitments by sector</h2>
+            <p class="text-xs text-slate-500 mt-0.5">USD, billions · placeholder data</p>
+          </div>
+          <div class="flex items-center gap-4 text-xs text-slate-500">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-chart-1"></span>2025</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-chart-3"></span>2026</span>
+          </div>
+        </div>
+        <div class="flex gap-3">
+          <div class="flex flex-col justify-between text-right font-mono text-[10px] text-slate-400 py-1 h-56"><span>2.0</span><span>1.5</span><span>1.0</span><span>0.5</span><span>0</span></div>
+          <div class="flex-1">
+            <div class="relative h-56 border-l border-b border-slate-200">
+              <div class="absolute inset-x-0 top-0 border-t border-dashed border-slate-100"></div>
+              <div class="absolute inset-x-0 top-1/4 border-t border-dashed border-slate-100"></div>
+              <div class="absolute inset-x-0 top-1/2 border-t border-dashed border-slate-100"></div>
+              <div class="absolute inset-x-0 top-3/4 border-t border-dashed border-slate-100"></div>
+              <!-- placeholder grouped bars -->
+              <div class="absolute inset-x-0 bottom-0 flex items-end justify-around px-4" style="height:100%">
+                <div class="flex items-end gap-1.5 h-full"><div class="w-6 rounded-t bg-chart-1" style="height:78%"></div><div class="w-6 rounded-t bg-chart-3" style="height:92%"></div></div>
+                <div class="flex items-end gap-1.5 h-full"><div class="w-6 rounded-t bg-chart-1" style="height:60%"></div><div class="w-6 rounded-t bg-chart-3" style="height:71%"></div></div>
+                <div class="flex items-end gap-1.5 h-full"><div class="w-6 rounded-t bg-chart-1" style="height:42%"></div><div class="w-6 rounded-t bg-chart-3" style="height:58%"></div></div>
+                <div class="flex items-end gap-1.5 h-full"><div class="w-6 rounded-t bg-chart-1" style="height:30%"></div><div class="w-6 rounded-t bg-chart-3" style="height:38%"></div></div>
+                <div class="flex items-end gap-1.5 h-full"><div class="w-6 rounded-t bg-chart-1" style="height:22%"></div><div class="w-6 rounded-t bg-chart-3" style="height:29%"></div></div>
+              </div>
+            </div>
+            <div class="flex justify-around font-mono text-[10px] text-slate-400 mt-2"><span>Solar</span><span>Wind</span><span>Grid</span><span>Storage</span><span>Carbon</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- YEARLY TRENDLINE -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-6">
+        <div class="flex items-start justify-between mb-6">
+          <div>
+            <h2 class="font-semibold text-slate-900 text-lg">Yearly deployment trend</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Cumulative, USD billions · placeholder data</p>
+          </div>
+          <div class="flex items-center gap-4 text-xs text-slate-500">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 rounded-full bg-chart-1"></span>Committed</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 rounded-full bg-chart-2"></span>Deployed</span>
+          </div>
+        </div>
+        <div class="flex gap-3">
+          <div class="flex flex-col justify-between text-right font-mono text-[10px] text-slate-400 py-1 h-56"><span>5B</span><span>4B</span><span>3B</span><span>2B</span><span>1B</span><span>0</span></div>
+          <div class="flex-1">
+            <div class="relative h-56 border-l border-b border-slate-200">
+              <div class="absolute inset-x-0 top-0 border-t border-dashed border-slate-100"></div>
+              <div class="absolute inset-x-0 top-1/5 border-t border-dashed border-slate-100"></div>
+              <div class="absolute inset-x-0 top-2/5 border-t border-dashed border-slate-100"></div>
+              <div class="absolute inset-x-0 top-3/5 border-t border-dashed border-slate-100"></div>
+              <div class="absolute inset-x-0 top-4/5 border-t border-dashed border-slate-100"></div>
+              <!-- placeholder trend lines -->
+              <svg class="absolute inset-0 w-full h-full" viewBox="0 0 500 224" preserveAspectRatio="none" fill="none">
+                <path d="M0 200 L100 176 L200 150 L300 96 L400 60 L500 28" stroke="#0F766E" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+                <path d="M0 214 L100 200 L200 182 L300 150 L400 120 L500 92" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>
+              </svg>
+            </div>
+            <div class="flex justify-between font-mono text-[10px] text-slate-400 mt-2 px-1"><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ============================================================= -->
+  <!-- SCREEN 2 · AI ANALYSIS                                         -->
+  <!-- ============================================================= -->
+  <div class="max-w-[1200px] mx-auto px-6 pt-4">
+    <div class="mb-3 flex items-center gap-3">
+      <span class="font-mono text-xs font-semibold tracking-[0.1em] uppercase text-slate-500">Screen 2 — AI Analysis</span>
+      <div class="h-px flex-1 bg-slate-300"></div>
+    </div>
+  </div>
+
+  <div class="max-w-[1200px] mx-auto mb-16 rounded-2xl overflow-hidden shadow-lg bg-slate-50">
+    <!-- APP SHELL HEADER -->
+    <header class="flex items-center justify-between px-8 h-16 bg-white border-b border-slate-200">
+      <div class="flex items-center gap-8">
+        <div class="flex items-center gap-2.5">
+          <div class="w-7 h-7 rounded-md bg-brand-600 flex items-center justify-center">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+          </div>
+          <span class="font-semibold text-slate-900 tracking-tight">Verdant</span>
+        </div>
+        <nav class="hidden md:flex items-center gap-1 text-sm">
+          <a class="px-3 py-1.5 rounded-md font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100">Overview</a>
+          <a class="px-3 py-1.5 rounded-md font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100">Portfolio</a>
+          <a class="px-3 py-1.5 rounded-md font-medium text-slate-900 bg-slate-100">Analysis</a>
+          <a class="px-3 py-1.5 rounded-md font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100">Reports</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-3">
+        <button class="w-9 h-9 rounded-lg text-slate-500 hover:bg-slate-100 flex items-center justify-center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
+        <div class="w-9 h-9 rounded-full bg-brand-100 text-brand-700 font-semibold text-sm flex items-center justify-center">AM</div>
+      </div>
+    </header>
+
+    <main class="px-8 py-8 max-w-3xl mx-auto w-full space-y-8">
+      <!-- PAGE HEADER -->
+      <div>
+        <div class="font-mono text-xs font-medium tracking-[0.1em] uppercase text-brand-600 mb-2">AI Analysis</div>
+        <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Analyze an opportunity</h1>
+        <p class="mt-1 text-slate-500">Describe a project and let the model surface comparable deals, risks, and sizing.</p>
+      </div>
+
+      <!-- INPUT FORM -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-6 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1.5">Region</label>
+            <div class="relative">
+              <select class="w-full h-10 pl-3 pr-9 rounded-lg border border-slate-300 bg-white text-sm text-slate-900 appearance-none focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"><option>Sub-Saharan Africa</option><option>Southeast Asia</option><option>Latin America</option><option>Europe</option></select>
+              <svg class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1.5">Sector</label>
+            <div class="relative">
+              <select class="w-full h-10 pl-3 pr-9 rounded-lg border border-slate-300 bg-white text-sm text-slate-900 appearance-none focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"><option>Renewable generation</option><option>Grid & storage</option><option>Carbon removal</option><option>Sustainable agriculture</option></select>
+              <svg class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1.5">Project idea</label>
+          <textarea rows="4" placeholder="e.g. 120MW solar-plus-storage serving an industrial cluster, backed by a 15-year offtake…" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 resize-none"></textarea>
+          <p class="mt-1.5 text-xs text-slate-400">Be specific about scale, offtake, and financing structure for a sharper analysis.</p>
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <span class="font-mono text-[11px] text-slate-400">Uses ~1 analysis credit</span>
+          <button class="h-10 px-5 rounded-lg text-sm font-medium text-white bg-brand-600 hover:bg-brand-700 shadow-sm flex items-center gap-2"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.7L20 9.5l-5.1 3.2L16 19l-4-3.4L8 19l1.1-6.3L4 9.5l6.1-1.8z"/></svg>Run analysis</button>
+        </div>
+      </div>
+
+      <!-- RESULTS AREA -->
+      <div class="space-y-4">
+        <!-- variant label: empty -->
+        <p class="font-mono text-[11px] font-semibold tracking-[0.1em] uppercase text-slate-400">Results — pre-submission (empty state)</p>
+        <div class="bg-white rounded-xl border-2 border-dashed border-slate-200 p-10 flex flex-col items-center text-center">
+          <div class="w-12 h-12 rounded-full bg-brand-50 flex items-center justify-center text-brand-500 mb-4"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.7L20 9.5l-5.1 3.2L16 19l-4-3.4L8 19l1.1-6.3L4 9.5l6.1-1.8z"/></svg></div>
+          <h3 class="font-semibold text-slate-900">Your analysis will appear here</h3>
+          <p class="text-sm text-slate-500 mt-1 max-w-sm">Fill in the fields above and run an analysis to see comparable deals, key risks, and suggested sizing.</p>
+        </div>
+
+        <!-- variant label: result -->
+        <p class="font-mono text-[11px] font-semibold tracking-[0.1em] uppercase text-slate-400 pt-2">Results — after submission (AI output)</p>
+        <div class="relative rounded-xl border border-brand-200 bg-gradient-to-br from-brand-50 to-white shadow-sm p-6 pl-7 overflow-hidden">
+          <div class="absolute left-0 inset-y-0 w-1 bg-brand-500"></div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-brand-100 text-brand-700 text-[11px] font-semibold font-mono tracking-wide uppercase"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.7L20 9.5l-5.1 3.2L16 19l-4-3.4L8 19l1.1-6.3L4 9.5l6.1-1.8z"/></svg>AI Analysis</span>
+              <span class="font-mono text-[11px] text-slate-400">Generated in 3.4s</span>
+            </div>
+            <button class="w-8 h-8 rounded-lg text-slate-400 hover:bg-white/70 flex items-center justify-center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+          </div>
+          <h3 class="text-lg font-semibold text-slate-900 tracking-tight">Solar-plus-storage, Sub-Saharan Africa</h3>
+          <p class="mt-2 text-slate-700 leading-relaxed">This profile aligns with three comparable deals in the portfolio, each closing at a <span class="font-semibold text-slate-900">12–15% gross IRR</span>. Storage co-location materially improves dispatchability and supports a premium offtake tariff. The primary risks are currency exposure on the offtake and interconnection timing.</p>
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="rounded-lg border border-brand-100 bg-white/70 p-3">
+              <div class="font-mono text-[10px] tracking-wide uppercase text-slate-400">Suggested ticket</div>
+              <div class="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums">$45M</div>
+            </div>
+            <div class="rounded-lg border border-brand-100 bg-white/70 p-3">
+              <div class="font-mono text-[10px] tracking-wide uppercase text-slate-400">Est. gross IRR</div>
+              <div class="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums">13.6%</div>
+            </div>
+            <div class="rounded-lg border border-brand-100 bg-white/70 p-3">
+              <div class="font-mono text-[10px] tracking-wide uppercase text-slate-400">Comparables</div>
+              <div class="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums">3</div>
+            </div>
+          </div>
+          <div class="mt-5 flex items-center gap-2">
+            <button class="h-9 px-4 rounded-lg text-sm font-medium text-white bg-brand-600 hover:bg-brand-700 shadow-sm">Save to portfolio</button>
+            <button class="h-9 px-4 rounded-lg text-sm font-medium text-brand-700 hover:bg-brand-100 border border-brand-200">View comparables</button>
+            <button class="h-9 px-3 rounded-lg text-sm font-medium text-slate-500 hover:bg-white/60 ml-auto">Regenerate</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1240, &quot;height&quot;: 900}}"></script>
+</body>
+</html>
