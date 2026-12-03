@@ -121,7 +121,12 @@ async function structuredResponse<T>(apiKey: string, schema: Schema, system: str
     signal: AbortSignal.timeout(25000),
   });
   if (!response.ok) {
-    console.error("Analysis API request failed with status", response.status, await response.text());
+    const payload = await response.json().catch(() => null) as { error?: { code?: string } } | null;
+    const code = payload?.error?.code;
+    if (code === "api_key_spend_limit_exceeded" || code === "project_spend_limit_exceeded" || code === "organization_spend_limit_exceeded") {
+      throw new DemoQuotaError("budget");
+    }
+    console.error("Analysis API request failed with status", response.status, code);
     throw new Error("The analysis service could not complete this request. Please try again.");
   }
   const data = await response.json() as { choices?: { message?: { content?: string } }[] };
