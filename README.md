@@ -14,11 +14,11 @@ Add your OpenAI API key to `.env.local`. The file is ignored by Git. The app use
 
 ## Public demo limits
 
-No external database is required. Before enabling public analysis, set a small **monthly hard spend limit** on the demo's OpenAI API key in the [API key settings](https://help.openai.com/en/articles/9186755-managing-projects-in-the-api-platform). Use a key dedicated to this demo if the current key is shared with other work. A project-level enforced hard limit is another option if the project is dedicated to this demo. Spend alerts alone do not stop requests, and enforcement can lag enough for recorded spending to slightly exceed the limit.
+Public analysis is enabled whenever `OPENAI_API_KEY` is configured. No external database is required. The route allows up to **3 analyses per IP address per hour** in server memory and logs each allowed or denied IP and request count to server logs. It reserves a request before calling the model, so failed or interrupted analyses still count.
 
-Once the spend limit is enforced, set `DEMO_ANALYSIS_ENABLED=1` for Production in Vercel and redeploy. Until then, production analysis returns HTTP 503. This flag is an explicit reminder to verify the provider-side cap; the app cannot inspect the key's limit. Each request can make at most two model calls, with caps on body size, idea length, candidate descriptions, generated tokens, and upstream call duration.
+This is a **best-effort throttle**, not a hard cost cap or reliable per-person limit: Vercel instances do not share memory and may restart, and client addresses can be shared or spoofed. On Vercel, the throttle uses the forwarded client IP; on another host, set `DEMO_TRUST_PROXY_IP=1` only when a trusted proxy replaces that header. Without a trusted client IP, visitors share one local bucket.
 
-The route also reserves up to **3 analyses per visitor per 24 hours** in server memory. This is a best-effort throttle: Vercel instances do not share memory and may restart, so it is not a reliable per-visitor or total request limit. The OpenAI key's enforced spend limit is the cost backstop. On Vercel, the throttle uses the forwarded client IP; on another host, set `DEMO_TRUST_PROXY_IP=1` only when a trusted proxy replaces that header. Without a trusted client IP, visitors share one local bucket.
+Each request can make at most two model calls, with caps on body size, idea length, candidate descriptions, generated tokens, and upstream call duration. For an optional monetary backstop, set a small [monthly hard spend limit on a dedicated OpenAI API key](https://help.openai.com/en/articles/9186755-managing-projects-in-the-api-platform). Spend alerts alone do not stop requests, and hard-limit enforcement can lag slightly.
 
 ## Checks
 
