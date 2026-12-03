@@ -1,6 +1,4 @@
-"use server";
-
-import { getLoans, Loan } from "../../lib/loans";
+import { getLoans, type Loan } from "./loans";
 
 // Standard list of English stopwords to ignore in keyword tokenization
 const STOPWORDS = new Set([
@@ -47,11 +45,11 @@ function mapFormRegionToDbRegionKeywords(formRegion: string): string[] {
   }
 }
 
-export async function findComparables(
+export function findComparables(
   region: string,
   sector: string,
   idea: string
-): Promise<{ count: number; matches: Loan[] }> {
+): { count: number; matches: Loan[] } {
   try {
     const loans = getLoans();
 

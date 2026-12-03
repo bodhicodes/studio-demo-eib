@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
+import { AppFooter } from "../components/AppFooter";
 
 const ibmPlexSans = IBM_Plex_Sans({
   variable: "--font-sans",
@@ -15,8 +16,8 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "EIB Portfolio Explorer",
-  description: "Dashboard and analysis for climate finance projects.",
+  title: "EIB Explorer | Terra Studio Intensive learning tool",
+  description: "A classroom tool for exploring a bundled EIB project dataset and questioning AI-generated analysis.",
 };
 
 export default function RootLayout({
@@ -29,7 +30,7 @@ export default function RootLayout({
       lang="en"
       className={`${ibmPlexSans.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-screen flex flex-col">{children}<AppFooter /></body>
     </html>
   );
 }

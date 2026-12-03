@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EIB Explorer
 
-## Getting Started
+A learning tool built by [Project 3rd Rock](https://www.project3rdrock.com/) for the [Terra Studio Intensive](https://studio.terra.do/intensive). It uses a bundled EIB project dataset to practice data exploration and to question an indicative AI-generated analysis. It is not an EIB service or financing advice.
 
-First, run the development server:
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
+cp -n .env.example .env.local
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Add your OpenAI API key to `.env.local`. The file is ignored by Git. The app uses the key only in the server-side analysis route. If `.env.local` already exists, keep it and add only the missing variables.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Public demo limits
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The analysis route reserves a request **before** calling the model. It allows **3 analyses per visitor per rolling 24 hours** and **25 analyses total** for this demo. Both counters are checked and incremented atomically in a shared Redis store. A failed or interrupted analysis still uses one allowance; this keeps the spending bound conservative. The lifetime total can be reset by changing the quota key prefix in `lib/demo-quota.ts` after reviewing usage.
 
-## Learn More
+In development, the app uses an in-memory quota for convenience. It resets when the server restarts and is **not** a durable public limit. Production analysis fails closed with HTTP 503 unless `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, and `DEMO_QUOTA_SECRET` are configured. Create a long random secret, for example with `openssl rand -hex 32`. The secret hashes visitor addresses before they become Redis keys. On Vercel, the app uses the forwarded client IP; on another host, set `DEMO_TRUST_PROXY_IP=1` only when a trusted proxy replaces that header. Without a trusted client IP, visitors share one daily bucket, while the total cap still applies.
 
-To learn more about Next.js, take a look at the following resources:
+Each request can make at most two model calls. The route caps the request body, idea length, candidate descriptions, generated tokens, and upstream call duration. Model usage within the 25 allowed requests can still vary, so this is a hard **request cap**, not an exact dollar cap. For a monetary backstop, give this demo its own OpenAI project or API key and enable **Enforce a hard limit** in its [Limits settings](https://help.openai.com/en/articles/9186755-managing-projects-in-the-api-platform). OpenAI notes that recorded spend may slightly exceed the configured amount while enforcement takes effect.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Checks
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+pnpm lint
+pnpm build
+```
